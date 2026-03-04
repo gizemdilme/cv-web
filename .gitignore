@@ -1,0 +1,159 @@
+# Build results
+[Bb]in
+[Oo]bj
+[Dd]ebug
+[Dd]ebugPublic
+[Rr]elease
+[Rr]eleases
+x64
+x86
+[Ww][Ii][Nn]32
+[Aa][Rr][Mm]
+[Aa][Rr][Mm]64
+bld
+[Bb]uilds
+
+# Visual Studio files
+.vs
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+# The packages folder can be ignored because of Package Restore
+**/[Pp]ackages/*
+# except build/, which is used as an MSBuild target.
+!**/[Pp]ackages/build/
+# Uncomment if necessary however generally it will be regenerated when needed
+#!**/[Pp]ackages/repositories.config
+
+# PDB files
+*.pdb
+
+# Azure Kinect
+*.pdb
+
+# UWP Specific
+*.pg
+*.pdb
+*.exe
+
+#dotnet scripts
+[Dd]otnet*.script.cs
+
+# node modules
+node_modules/
+
+# Rider
+.idea/
+
+# VS
+.vs/
+
+# Packages
+*.nupkg
+
+# Test files
+*.TestResults.xml
+
+# Coverage
+*coverage*
+
+# Sonar
+.scannerwork
+
+# Submodules
+## submodules
+# If you are using tools that produce files in the submodules directory
+# you can uncomment the following lines:
+#[Bb]in/
+#/ [Oo]bj/
+
+# End of https://www.gitignore.io/api/aspnetcore
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebugPublic
+[Rr]elease
+[Rr]eleases
+x64
+x86
+bld
+[Bb]in
+[Oo]bj
+[Ll]og
+[Ll]ogs
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Local history for VS Code
+.history/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Thumbnails
+.AppleDB
+.AppleDesktop
+Spotlight-V100
+Trashes
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+

@@ -1,0 +1,72 @@
+@model CvWeb.Models.Education
+
+@{
+    ViewData["Title"] = "Eğitim Ekle";
+}
+
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 60px 0; margin-bottom: 50px;">
+    <div class="container">
+        <h1 class="page-title" style="color: white; font-size: 2.5rem; font-weight: 700;">
+            <i class="fas fa-graduation-cap me-3" style="color: #667eea;"></i>Yeni Eğitim Ekle
+        </h1>
+    </div>
+</section>
+
+<!-- Add Form Section -->
+<section class="section" style="background: #0a0a0a; padding: 40px 0 80px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card-custom" style="background: #141414; border-radius: 24px; padding: 45px; border: 1px solid rgba(255,255,255,0.05);">
+                    
+                    <form asp-action="AddEducation" method="post">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label asp-for="Baslik" class="form-label" style="color: rgba(255,255,255,0.8);">Başlık (Üniversite/Bölüm)</label>
+                                <input asp-for="Baslik" class="form-control" placeholder="Örn: İstanbul Üniversitesi - Bilgisayar Mühendisliği" required 
+                                       style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Altbaslik1" class="form-label" style="color: rgba(255,255,255,0.8);">Alt Başlık 1</label>
+                                <input asp-for="Altbaslik1" class="form-control" placeholder="Örn: Lisans" 
+                                       style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Altbaslik2" class="form-label" style="color: rgba(255,255,255,0.8);">Alt Başlık 2</label>
+                                <input asp-for="Altbaslik2" class="form-control" placeholder="Örn: Onur belgesi" 
+                                       style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Gno" class="form-label" style="color: rgba(255,255,255,0.8);">Genel Not Ortalaması</label>
+                                <input asp-for="Gno" class="form-control" placeholder="Örn: 3.5" 
+                                       style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Tarih" class="form-label" style="color: rgba(255,255,255,0.8);">Tarih</label>
+                                <input asp-for="Tarih" class="form-control" placeholder="Örn: 2020 - 2024" 
+                                       style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between gap-3 mt-4">
+                                    <a asp-action="Dashboard" class="btn btn-modern btn-modern-outline px-4 py-3">
+                                        <i class="fas fa-arrow-left me-2"></i>Geri
+                                    </a>
+                                    <button type="submit" class="btn btn-modern btn-modern-success px-5 py-3">
+                                        <i class="fas fa-plus me-2"></i>Ekle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

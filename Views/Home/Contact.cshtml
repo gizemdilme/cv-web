@@ -1,0 +1,115 @@
+@model CvWeb.Models.Contact
+
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 60px 0; margin-bottom: 50px;">
+    <div class="container">
+        <h1 class="page-title" style="color: white; font-size: 2.5rem; font-weight: 700;">
+            <i class="fas fa-envelope me-3" style="color: #667eea;"></i>İletişim
+        </h1>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" style="background: #0a0a0a; padding: 40px 0 80px;">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-5">
+                <div class="card-custom" style="background: #141414; border-radius: 24px; padding: 40px; border: 1px solid rgba(255,255,255,0.05); height: 100%;">
+                    <h2 style="color: white; font-weight: 700; margin-bottom: 30px;">
+                        <i class="fas fa-paper-plane me-3" style="color: #667eea;"></i>Bana Ulaşın
+                    </h2>
+                    <p style="color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 40px;">
+                        Herhangi bir soru veya işbirliği teklifi için aşağıdaki formu doldurabilir veya doğrudan e-posta gönderebilirsiniz.
+                    </p>
+                    
+                    <div class="contact-info">
+                        @if (!string.IsNullOrEmpty(Model?.Mail))
+                        {
+                            <div class="d-flex align-items-center mb-4">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <small style="color: rgba(255,255,255,0.5);">E-posta</small>
+                                    <p style="color: white; margin: 0; font-weight: 500;">@Model.Mail</p>
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (!string.IsNullOrEmpty(Model?.Mail))
+                        {
+                            <div class="d-flex align-items-center mb-4">
+                                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #11998e, #38ef7d); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <small style="color: rgba(255,255,255,0.5);">Telefon</small>
+                                    <p style="color: white; margin: 0; font-weight: 500;">@Model.Mail</p>
+                                </div>
+                            </div>
+                        }
+                        
+                        <div class="d-flex align-items-center">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <small style="color: rgba(255,255,255,0.5);">Konum</small>
+                                <p style="color: white; margin: 0; font-weight: 500;">Mersin, Türkiye</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="card-custom" style="background: #141414; border-radius: 24px; padding: 40px; border: 1px solid rgba(255,255,255,0.05);">
+                    <h2 style="color: white; font-weight: 700; margin-bottom: 30px;">
+                        <i class="fas fa-message me-3" style="color: #667eea;"></i>Mesaj Gönder
+                    </h2>
+                    
+                    @if (TempData["Success"] != null)
+                    {
+                        <div style="background: rgba(17, 153, 142, 0.2); border: 1px solid rgba(17, 153, 142, 0.5); border-radius: 12px; padding: 15px 20px; margin-bottom: 25px; color: #38ef7d;">
+                            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                        </div>
+                    }
+                    
+                    <form asp-action="Contact" method="post">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="Adsoyad" class="form-label" style="color: rgba(255,255,255,0.8);">Ad Soyad</label>
+                                <input asp-for="Adsoyad" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" required />
+                                <span asp-validation-for="Adsoyad" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label asp-for="Mail" class="form-label" style="color: rgba(255,255,255,0.8);">E-posta</label>
+                                <input asp-for="Mail" type="email" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" required />
+                                <span asp-validation-for="Mail" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label asp-for="Mesaj" class="form-label" style="color: rgba(255,255,255,0.8);">Mesaj</label>
+                                <textarea asp-for="Mesaj" class="form-control" rows="5" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" required></textarea>
+                                <span asp-validation-for="Mesaj" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-custom btn-primary-custom px-5 py-3" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 12px; font-weight: 600;">
+                                    <i class="fas fa-paper-plane me-2"></i>Gönder
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

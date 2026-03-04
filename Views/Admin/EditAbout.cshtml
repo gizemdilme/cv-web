@@ -1,0 +1,151 @@
+@model CvWeb.Models.About
+
+@{
+    ViewData["Title"] = "Hakkında Düzenle";
+}
+
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 60px 0; margin-bottom: 50px;">
+    <div class="container">
+        <h1 class="page-title" style="color: white; font-size: 2.5rem; font-weight: 700;">
+            <i class="fas fa-user me-3" style="color: #667eea;"></i>Hakkında Düzenle
+        </h1>
+    </div>
+</section>
+
+<!-- Edit Form Section -->
+<section class="section" style="background: #0a0a0a; padding: 40px 0 80px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card-custom" style="background: #141414; border-radius: 24px; padding: 45px; border: 1px solid rgba(255,255,255,0.05);">
+                    
+                    <form asp-action="EditAbout" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label asp-for="Ad" class="form-label" style="color: rgba(255,255,255,0.8);">Ad</label>
+                                <input asp-for="Ad" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Soyad" class="form-label" style="color: rgba(255,255,255,0.8);">Soyad</label>
+                                <input asp-for="Soyad" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Adres" class="form-label" style="color: rgba(255,255,255,0.8);">Adres</label>
+                                <input asp-for="Adres" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Telefon" class="form-label" style="color: rgba(255,255,255,0.8);">Telefon</label>
+                                <input asp-for="Telefon" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-12">
+                                <label asp-for="Mail" class="form-label" style="color: rgba(255,255,255,0.8);">E-posta</label>
+                                <input asp-for="Mail" type="email" class="form-control" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;" />
+                            </div>
+                            
+                            <div class="col-12">
+                                <label asp-for="Aciklama" class="form-label" style="color: rgba(255,255,255,0.8);">Açıklama</label>
+                                <textarea asp-for="Aciklama" class="form-control" rows="5" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px;"></textarea>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label class="form-label" style="color: rgba(255,255,255,0.8);">Resim Yükle</label>
+                                <div class="drop-zone" id="dropZone" style="border: 2px dashed rgba(102,126,234,0.5); padding: 40px; text-align: center; cursor: pointer; border-radius: 16px; background: rgba(102,126,234,0.05); transition: all 0.3s;">
+                                    <i class="fas fa-cloud-upload-alt fa-3x mb-3" style="color: #667eea;"></i>
+                                    <p class="mb-2" style="color: rgba(255,255,255,0.8);">Resmi sürükleyip bırakın veya tıklayın</p>
+                                    <small style="color: rgba(255,255,255,0.5);">Desteklenen formatlar: JPG, PNG, GIF</small>
+                                    <input type="file" name="ResimDosyasi" id="ResimDosyasi" class="d-none" accept="image/*" />
+                                </div>
+                                <div id="previewContainer" class="mt-3" style="display: none;">
+                                    <img id="imagePreview" src="" alt="Önizleme" style="max-width: 200px; max-height: 200px; border-radius: 12px; border: 2px solid rgba(102,126,234,0.5);" />
+                                    <button type="button" class="btn btn-sm ms-2" style="background: linear-gradient(135deg, #eb3349, #f45c43); color: white; border-radius: 8px;" id="removeImage">Kaldır</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between gap-3 mt-4">
+                                    <a asp-action="Dashboard" class="btn btn-modern btn-modern-outline px-4 py-3">
+                                        <i class="fas fa-arrow-left me-2"></i>Geri
+                                    </a>
+                                    <button type="submit" class="btn btn-modern btn-modern-primary px-5 py-3">
+                                        <i class="fas fa-save me-2"></i>Kaydet
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .drop-zone:hover {
+        border-color: #667eea !important;
+        background: rgba(102,126,234,0.1) !important;
+    }
+</style>
+
+<script>
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('ResimDosyasi');
+    const previewContainer = document.getElementById('previewContainer');
+    const imagePreview = document.getElementById('imagePreview');
+    const removeImageBtn = document.getElementById('removeImage');
+    
+    dropZone.addEventListener('click', () => fileInput.click());
+    
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = '#667eea';
+        dropZone.style.background = 'rgba(102,126,234,0.15)';
+    });
+    
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.style.borderColor = 'rgba(102,126,234,0.5)';
+        dropZone.style.background = 'rgba(102,126,234,0.05)';
+    });
+    
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = 'rgba(102,126,234,0.5)';
+        dropZone.style.background = 'rgba(102,126,234,0.05)';
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            showPreview(files[0]);
+        }
+    });
+    
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            showPreview(e.target.files[0]);
+        }
+    });
+    
+    function showPreview(file) {
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+    
+    removeImageBtn.addEventListener('click', () => {
+        fileInput.value = '';
+        previewContainer.style.display = 'none';
+        imagePreview.src = '';
+    });
+</script>

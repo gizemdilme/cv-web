@@ -1,0 +1,473 @@
+@{
+    ViewData["Title"] = "Admin Panel";
+    var about = ViewData["About"] as List<CvWeb.Models.About>;
+    var skills = ViewData["Skills"] as List<CvWeb.Models.Skills>;
+    var education = ViewData["Education"] as List<CvWeb.Models.Education>;
+    var experience = ViewData["Experience"] as List<CvWeb.Models.Experience>;
+    var awards = ViewData["Awards"] as List<CvWeb.Models.Awards>;
+    var interests = ViewData["Interests"] as List<CvWeb.Models.Interests>;
+    var contacts = ViewData["Contacts"] as List<CvWeb.Models.Contact>;
+}
+
+<style>
+    .admin-header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .admin-card {
+        background: #141414;
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .admin-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .admin-card-header {
+        background: rgba(102,126,234,0.1);
+        padding: 20px 25px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .admin-card-header h4 {
+        margin: 0;
+        color: white;
+        font-weight: 600;
+    }
+    
+    .admin-card-header i {
+        color: #667eea;
+    }
+    
+    .admin-card-body {
+        padding: 25px;
+    }
+    
+    .stat-badge {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .btn-modern {
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: none;
+    }
+    
+    .btn-modern-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+    
+    .btn-modern-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+        color: white;
+    }
+    
+    .btn-modern-success {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        color: white;
+    }
+    
+    .btn-modern-danger {
+        background: linear-gradient(135deg, #eb3349, #f45c43);
+        color: white;
+    }
+    
+    .btn-modern-outline {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: rgba(255,255,255,0.7);
+    }
+    
+    .btn-modern-outline:hover {
+        background: rgba(255,255,255,0.1);
+        color: white;
+    }
+    
+    .table-modern {
+        color: rgba(255,255,255,0.8);
+    }
+    
+    .table-modern th {
+        color: #667eea;
+        font-weight: 600;
+        border-color: rgba(255,255,255,0.1);
+    }
+    
+    .table-modern td {
+        border-color: rgba(255,255,255,0.05);
+    }
+    
+    .skill-tag {
+        background: rgba(102,126,234,0.2);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px;
+    }
+    
+    .delete-btn {
+        color: #eb3349;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .delete-btn:hover {
+        color: #f45c43;
+        transform: scale(1.2);
+    }
+</style>
+
+<div class="admin-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h1 style="color: white; margin: 0; font-size: 2rem;">
+                <i class="fas fa-shield-halved me-3" style="color: #667eea;"></i>Admin Panel
+            </h1>
+            <p style="color: rgba(255,255,255,0.6); margin: 10px 0 0 0;">Özgeçmişinizi yönetin</p>
+        </div>
+        <div class="d-flex gap-3">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-modern btn-modern-outline">
+                <i class="fas fa-globe me-2"></i>Siteye Git
+            </a>
+            <a asp-action="Logout" class="btn btn-modern btn-modern-danger">
+                <i class="fas fa-sign-out-alt me-2"></i>Çıkış
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Hakkında -->
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-user me-2"></i> Hakkında</h4>
+                <span class="stat-badge">@((about?.Count ?? 0)) kayıt</span>
+            </div>
+            <div class="admin-card-body">
+                @if (about != null && about.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-modern">
+                            <thead>
+                                <tr>
+                                    <th>Ad</th>
+                                    <th>Soyad</th>
+                                    <th>Email</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in about)
+                                {
+                                    <tr>
+                                        <td>@item.Ad</td>
+                                        <td>@item.Soyad</td>
+                                        <td>@item.Mail</td>
+                                        <td>
+                                            <a asp-action="EditAbout" asp-route-id="@item.Id" class="btn btn-sm btn-modern btn-modern-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="DeleteAbout" asp-route-id="@item.Id" class="btn btn-sm btn-modern btn-modern-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz bilgi eklenmemiş.</p>
+                }
+                <a asp-action="EditAbout" asp-route-id="0" class="btn btn-modern btn-modern-success mt-3">
+                    <i class="fas fa-plus me-2"></i>Ekle/Düzenle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Beceriler -->
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-code me-2"></i> Beceriler</h4>
+                <span class="stat-badge">@((skills?.Count ?? 0)) beceri</span>
+            </div>
+            <div class="admin-card-body">
+                @if (skills != null && skills.Any())
+                {
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        @foreach (var skill in skills)
+                        {
+                            <span class="skill-tag">
+                                @skill.Yetenek
+                                <a asp-action="DeleteSkill" asp-route-id="@skill.Id" class="delete-btn" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                    <i class="fas fa-times"></i>
+                                </a>
+                            </span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz beceri eklenmemiş.</p>
+                }
+                <a asp-action="AddSkill" class="btn btn-modern btn-modern-success mt-2">
+                    <i class="fas fa-plus me-2"></i>Yeni Beceri
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eğitim -->
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-graduation-cap me-2"></i> Eğitim</h4>
+                <span class="stat-badge">@((education?.Count ?? 0)) kayıt</span>
+            </div>
+            <div class="admin-card-body">
+                @if (education != null && education.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-modern">
+                            <thead>
+                                <tr>
+                                    <th>Başlık</th>
+                                    <th>Tarih</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in education)
+                                {
+                                    <tr>
+                                        <td>@item.Baslik</td>
+                                        <td>@item.Tarih</td>
+                                        <td>
+                                            <a asp-action="DeleteEducation" asp-route-id="@item.Id" class="delete-btn" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz eğitim eklenmemiş.</p>
+                }
+                <a asp-action="AddEducation" class="btn btn-modern btn-modern-success mt-2">
+                    <i class="fas fa-plus me-2"></i>Yeni Eğitim
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deneyim -->
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-briefcase me-2"></i> Deneyim</h4>
+                <span class="stat-badge">@((experience?.Count ?? 0)) kayıt</span>
+            </div>
+            <div class="admin-card-body">
+                @if (experience != null && experience.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-modern">
+                            <thead>
+                                <tr>
+                                    <th>Başlık</th>
+                                    <th>Tarih</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in experience)
+                                {
+                                    <tr>
+                                        <td>@item.Baslik</td>
+                                        <td>@item.Tarih</td>
+                                        <td>
+                                            <a asp-action="DeleteExperience" asp-route-id="@item.Id" class="delete-btn" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz deneyim eklenmemiş.</p>
+                }
+                <a asp-action="AddExperience" class="btn btn-modern btn-modern-success mt-2">
+                    <i class="fas fa-plus me-2"></i>Yeni Deneyim
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ödüller -->
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-trophy me-2"></i> Ödüller</h4>
+                <span class="stat-badge">@((awards?.Count ?? 0)) ödül</span>
+            </div>
+            <div class="admin-card-body">
+                @if (awards != null && awards.Any())
+                {
+                    <ul class="list-unstyled">
+                        @foreach (var item in awards)
+                        {
+                            <li class="d-flex justify-content-between align-items-center mb-2 p-2" style="background: rgba(255,255,255,0.05); border-radius: 10px;">
+                                <span style="color: rgba(255,255,255,0.8);">@item.Acikalama</span>
+                                <a asp-action="DeleteAward" asp-route-id="@item.Id" class="delete-btn" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz ödül eklenmemiş.</p>
+                }
+                <a asp-action="AddAward" class="btn btn-modern btn-modern-success mt-2">
+                    <i class="fas fa-plus me-2"></i>Yeni Ödül
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- İlgi Alanları -->
+    <div class="col-lg-6">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-heart me-2"></i> İlgi Alanları</h4>
+                <span class="stat-badge">@((interests?.Count ?? 0)) kayıt</span>
+            </div>
+            <div class="admin-card-body">
+                @if (interests != null && interests.Any())
+                {
+                    <ul class="list-unstyled">
+                        @foreach (var item in interests)
+                        {
+                            <li class="d-flex justify-content-between align-items-center mb-2 p-2" style="background: rgba(255,255,255,0.05); border-radius: 10px;">
+                                <div>
+                                    <span style="color: rgba(255,255,255,0.8);">@item.Aciklama1</span>
+                                    @if (!string.IsNullOrEmpty(item.Acikalama2))
+                                    {
+                                        <span style="color: rgba(255,255,255,0.6);">, @item.Acikalama2</span>
+                                    }
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="EditInterests" asp-route-id="@item.Id" class="btn btn-sm btn-modern btn-modern-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="DeleteInterest" asp-route-id="@item.Id" class="btn btn-sm btn-modern btn-modern-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz ilgi alanı eklenmemiş.</p>
+                }
+                <div class="d-flex gap-2 mt-3">
+                    <a asp-action="AddInterest" class="btn btn-modern btn-modern-success">
+                        <i class="fas fa-plus me-2"></i>Yeni İlgi Alanı
+                    </a>
+                    <a asp-action="EditInterests" class="btn btn-modern btn-modern-primary">
+                        <i class="fas fa-edit me-2"></i>Düzenle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İletişim Mesajları -->
+    <div class="col-12">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fas fa-envelope me-2"></i> İletişim Mesajları</h4>
+                <span class="stat-badge">@((contacts?.Count ?? 0)) mesaj</span>
+            </div>
+            <div class="admin-card-body">
+                @if (contacts != null && contacts.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-modern">
+                            <thead>
+                                <tr>
+                                    <th>Ad Soyad</th>
+                                    <th>Email</th>
+                                    <th>Mesaj</th>
+                                    <th>Tarih</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in contacts)
+                                {
+                                    <tr>
+                                        <td>@item.Adsoyad</td>
+                                        <td>@item.Mail</td>
+                                        <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">@item.Mesaj</td>
+                                        <td>@item.Tarih?.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <a asp-action="DeleteContact" asp-route-id="@item.Id" class="delete-btn" onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p style="color: rgba(255,255,255,0.5);">Henüz mesaj yok.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

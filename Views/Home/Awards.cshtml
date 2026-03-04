@@ -1,0 +1,45 @@
+@model IEnumerable<CvWeb.Models.Awards>
+
+@{
+    ViewData["Title"] = "Ödüller";
+}
+
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 60px 0; margin-bottom: 50px;">
+    <div class="container">
+        <h1 class="page-title" style="color: white; font-size: 2.5rem; font-weight: 700;">
+            <i class="fas fa-trophy me-3" style="color: #667eea;"></i>Ödüller
+        </h1>
+    </div>
+</section>
+
+<!-- Awards Section -->
+<section class="section" style="background: #0a0a0a; padding: 40px 0 80px;">
+    <div class="container">
+        @if (Model != null && Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var award in Model)
+                {
+                    <div class="col-md-6">
+                        <div class="card-custom" style="background: #141414; border-radius: 20px; padding: 40px; border: 1px solid rgba(255,255,255,0.05); text-align: center; transition: all 0.3s ease;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; box-shadow: 0 10px 30px rgba(240,147,251,0.3);">
+                                <i class="fas fa-trophy fa-2x text-white"></i>
+                            </div>
+                            <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; line-height: 1.7;">@award.Acikalama</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center" style="padding: 60px 20px;">
+                <div style="width: 100px; height: 100px; background: rgba(102,126,234,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <i class="fas fa-trophy fa-3x" style="color: rgba(102,126,234,0.5);"></i>
+                </div>
+                <p style="color: rgba(255,255,255,0.5); font-size: 1.1rem;">Henüz ödül eklenmemiş.</p>
+            </div>
+        }
+    </div>
+</section>

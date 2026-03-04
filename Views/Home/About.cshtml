@@ -1,0 +1,107 @@
+@model CvWeb.Models.About
+
+@{
+    ViewData["Title"] = "Hakkımda";
+}
+
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 60px 0; margin-bottom: 50px;">
+    <div class="container">
+        <h1 class="page-title" style="color: white; font-size: 2.5rem; font-weight: 700;">
+            <i class="fas fa-user me-3" style="color: #667eea;"></i>Hakkımda
+        </h1>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section" style="background: #0a0a0a; padding: 40px 0 80px;">
+    <div class="container">
+        @if (Model != null)
+        {
+            <div class="row g-5 align-items-center">
+                <!-- Profile Image -->
+                <div class="col-lg-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.Resim))
+                    {
+                        <img src="@Model.Resim" alt="Profil Resmi" class="img-fluid" style="border-radius: 24px; max-width: 320px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border: 3px solid rgba(102,126,234,0.3);">
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center" style="width: 280px; height: 280px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 24px; margin: 0 auto; box-shadow: 0 25px 50px rgba(102,126,234,0.3);">
+                            <i class="fas fa-user fa-5x text-white"></i>
+                        </div>
+                    }
+                </div>
+                
+                <!-- About Info -->
+                <div class="col-lg-8">
+                    <div class="card-custom" style="background: #141414; border-radius: 24px; padding: 45px; border: 1px solid rgba(255,255,255,0.05);">
+                        <h2 style="color: white; font-weight: 700; font-size: 2rem; margin-bottom: 10px;">
+                            @Model.Ad <span style="background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">@Model.Soyad</span>
+                        </h2>
+                        <div style="width: 80px; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 2px; margin-bottom: 30px;"></div>
+                        
+                        <p style="color: rgba(255,255,255,0.8); line-height: 1.9; font-size: 1.1rem; margin-bottom: 35px;">
+                            @Model.Aciklama
+                        </p>
+                        
+                        <div class="row g-4">
+                            @if (!string.IsNullOrEmpty(Model.Adres))
+                            {
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 50px; height: 50px; background: rgba(102,126,234,0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                                            <i class="fas fa-map-marker-alt" style="color: #667eea;"></i>
+                                        </div>
+                                        <div>
+                                            <small style="color: rgba(255,255,255,0.5);">Adres</small>
+                                            <p style="color: white; margin: 0; font-weight: 500;">@Model.Adres</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            
+                            @if (!string.IsNullOrEmpty(Model.Mail))
+                            {
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 50px; height: 50px; background: rgba(102,126,234,0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                                            <i class="fas fa-envelope" style="color: #667eea;"></i>
+                                        </div>
+                                        <div>
+                                            <small style="color: rgba(255,255,255,0.5);">E-posta</small>
+                                            <p style="color: white; margin: 0; font-weight: 500;">@Model.Mail</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            
+                            @if (!string.IsNullOrEmpty(Model.Telefon))
+                            {
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 50px; height: 50px; background: rgba(102,126,234,0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0;">
+                                            <i class="fas fa-phone" style="color: #667eea;"></i>
+                                        </div>
+                                        <div>
+                                            <small style="color: rgba(255,255,255,0.5);">Telefon</small>
+                                            <p style="color: white; margin: 0; font-weight: 500;">@Model.Telefon</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="text-center" style="padding: 60px 20px;">
+                <div style="width: 100px; height: 100px; background: rgba(102,126,234,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <i class="fas fa-user fa-3x" style="color: rgba(102,126,234,0.5);"></i>
+                </div>
+                <p style="color: rgba(255,255,255,0.5); font-size: 1.1rem;">Henüz hakkımda bilgisi eklenmemiş.</p>
+            </div>
+        }
+    </div>
